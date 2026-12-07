@@ -115,3 +115,7 @@ textarea,input:not([type=radio]),select,.join-code-form input{background:#ffffff
 .side-nav a[aria-current="page"] svg{color:var(--nav-ink)}
 .side-nav a:hover{background:color-mix(in srgb,var(--nav-fill) 65%,transparent);color:var(--nav-ink)}
 @media(max-width:720px){.sidebar{background:rgba(255,255,255,.58);border-bottom:1px solid rgba(255,255,255,.72);backdrop-filter:blur(20px)}}
+
+/* Bright white glass instead of gray showing through the sidebar. */
+.sidebar{background:rgba(255,255,255,.90);border-right-color:rgba(255,255,255,.95);backdrop-filter:blur(20px)}
+@media(max-width:720px){.sidebar{background:rgba(255,255,255,.90);border-bottom-color:rgba(255,255,255,.95)}}
