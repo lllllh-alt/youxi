@@ -1,341 +1,257 @@
-# 友戏 YOUXI
+<p align="center">
+  <img src="./docs/images/youxi-icon.png" alt="友戏 YOUXI" width="88">
+</p>
 
-[简体中文](#简体中文) | [English](#english)
+<h1 align="center">友戏 YOUXI</h1>
+<p align="center"><strong>开口练中文，交友更有戏。</strong><br>Practice Chinese. Connect through conversation.</p>
+<p align="center"><a href="https://youxi.youxi-lzh1125.workers.dev/">在线体验 · Try YOUXI</a> · <a href="#简体中文">简体中文</a> · <a href="#english">English</a></p>
+
+---
 
 ## 简体中文
 
-**开口练中文，交友更有戏。**
+### 友戏是什么？
 
-友戏是面向成年人的中文表达与社交网站：使用 AI 改写句子，在日常情景中练习对话，也可以在社区交流、寻找队友，与其他玩家共同演绎故事。
+友戏是面向成年人的中文表达与社交练习网站。它帮助你解决三个问题：一句话怎样说更贴合场合？面对具体对象时，怎样把对话接下去？如何找到真实的人一起交流、练习和创作？
 
-当前云端版本要求用户自带 DeepSeek API Key，模型调用费用由用户自己的 DeepSeek 账户承担。
+你可以先用 **AI写作助手** 整理措辞，再把选中的表达带进 **AI角色练习**；也可以邀请朋友进入 **多人剧情**，或到 **社区论坛** 提问、分享和寻找队友。
 
-## 功能
+**适合谁：** 希望练习日常中文沟通的学习者，以及希望通过对话与故事认识伙伴的成年用户。
 
-| 功能 | 说明 |
-| --- | --- |
-| 改一句 | 根据对话对象、目的、场合和背景，提供推荐表达、语气解读、修改理由和备选说法。 |
-| 单人练习 | 校园、购物、租房等情景对话，每场最多 8 轮，支持提示和练习反馈。 |
-| 固定示例 | 无需密钥，体验预写的改写与对话内容，明确标注为非 AI。 |
-| 社区论坛 | 发布讨论、问题和组队信息，支持回复、举报和删除自己的帖子。 |
-| 多人剧情 | 创建 2～4 人房间，通过房间码邀请好友，加入公开房间或随机匹配。 |
+> AI 功能要求用户自带 DeepSeek API Key，模型费用由用户自己的 DeepSeek 账户承担。固定示例、社区和多人剧情不需要模型密钥。网站当前主要使用中文界面。
 
-社区发布与多人剧情要求用户确认已年满 18 岁。
+### 第一次使用：先体验，再连接 AI
 
-## 在线使用
+1. [打开友戏](https://youxi.youxi-lzh1125.workers.dev/)，进入“网站导航”。
+2. 点击 **AI写作助手**，选择“试试固定示例”。
+3. 阅读推荐说法、“对方可能怎么听”和修改理由，尝试切换备选表达。
+4. 点击“带这句话去练习”，按照页面中的预写台词走完固定对话。
+5. 熟悉操作后，再连接自己的 DeepSeek 密钥，处理自己的句子和对话。
 
-[打开友戏](https://youxi.youxi-lzh1125.workers.dev)
+固定示例明确标注为“固定示例 · 非 AI”，不请求模型，也不产生模型费用。
 
-网站运行在 Cloudflare 云端，不依赖开发者电脑开机。不同地区、网络的实际访问情况需要验证。
+### 连接自己的 DeepSeek
 
-### 连接自己的 AI
+1. 登录 [DeepSeek 开放平台](https://platform.deepseek.com/)，确认账户有可用余额。
+2. 打开 [API Keys 页面](https://platform.deepseek.com/api_keys)，创建一个专门用于友戏的密钥。
+3. 回到友戏，点击右上角 **“连接自己的 AI”**。
+4. 将密钥粘贴到输入框，阅读并勾选费用和密钥传递说明。
+5. 点击“连接自己的 AI”，然后开始一次改写或角色练习。
 
-1. 登录 [DeepSeek 开放平台](https://platform.deepseek.com/)，确认账户余额。
-2. 在 [API Keys](https://platform.deepseek.com/api_keys) 创建专用密钥。
-3. 点击友戏右上角“连接自己的 AI”。
-4. 输入密钥，确认费用与密钥传递方式。
-5. 开始改写或单人练习，首次调用时由 DeepSeek 校验密钥。
+**连接状态不代表密钥已经验证。** 首次调用时，DeepSeek 会校验密钥及账户余额；如果提示无效或余额不足，请回开放平台检查。
 
-每次改写、对话、提示或 AI 反馈都会消耗模型用量，费用从用户自己的账户扣除，参见 [官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing)。
+改写、AI 对话回复、提示和 AI 反馈都会消耗模型用量。多轮对话会重复发送必要的对话历史，费用取决于实际输入、输出和服务商定价，参见 [DeepSeek 官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing)。
 
-密钥只保留在当前页面内存，刷新、关闭或点击“断开并清除密钥”后清除。调用时通过 HTTPS 临时传给友戏后端，再转发给 DeepSeek；不写入数据库或日志。不保存在浏览器本地存储。数据库仅保存用于配额管理的密钥 HMAC 标识。请只在信任的站点与设备输入密钥。
+### ① AI写作助手：把想说的话说明白
 
-### 改写与练习
+**示例任务：** 想询问老师推荐信的进度，但不知道如何措辞。
 
-进入“改一句”，输入原句，选择对象、目的和场合，可补充背景。点击“看看怎么说”，查看结果，也可以选择一句带入练习。
+1. 在侧边栏点击“AI写作助手”。
+2. 在“原句”输入：**老师，你快点给我发推荐信。**
+3. 选择对话对象“老师”、沟通目的“请求”、场合“微信消息”。
+4. 在“补充背景”写明实际情况，例如：**上周已经和老师沟通过，希望确认目前进度和预计时间。**
+5. 点击“看看怎么说”。
+6. 查看推荐表达、原句可能带来的听感、修改原因和备选条件。
+7. 点击“复制推荐说法”，或在“选一句带去练习”中选择推荐/备选表达。
+8. 点击“带这句话去练习”，继续练习如何接住对方的回复。
 
-进入“单人练习”选择场景，按角色与目标发送回复。需要帮助时使用提示，完成后点击“结束并看反馈”。AI 反馈仅根据练习记录生成，不代表现实沟通结果。
+请根据真实情况补充背景，不要输入可识别个人身份的信息。如果原句已经合适，系统允许保留原句，而不是为了改写而改写。
 
-没有密钥也可以点击“试试固定示例”或“试玩固定对话”，不会产生模型费用。
+### ② AI角色练习：从一句话练到一段对话
 
-### 社区与多人剧情
+1. 点击“AI角色练习”，选择给老师发消息、购物退换货或房东维修等场景。
+2. 阅读页面中的“你”“AI”角色和“本场目标”。
+3. 输入你的回复并点击“发送”。如果从写作助手进入，选中的表达会带入练习。
+4. 不知道下一句怎么说时，点击“给我一点提示”。
+5. 根据对方回复继续沟通，每场最多 8 轮。
+6. 结束时点击“结束并看反馈”，查看目标进展与一条改进建议。
+7. 点击“再选一场”，尝试另一种场景。
 
-确认成年后，使用化名发布帖子、回复或创建房间。多人房间可以通过房间码邀请好友，也可以加入公开房间或随机匹配。房间每 5 秒轮询同步。
+AI 反馈只根据当前练习记录生成，不能代表现实沟通效果。求提示、发送消息和生成 AI 反馈分别可能产生模型调用费用。
 
-帖子、回复、举报、房间和剧情消息会持久保存。避免发布真实姓名、地址或联系方式。AI 练习正文和模型回复不写入友戏数据库或日志；模型服务商的数据处理以其条款为准。
+### ③ 多人剧情：和伙伴共同演绎故事
 
-## 技术栈
+**创建房间：**
 
-Node.js 24、原生 HTML/CSS/JavaScript、Node 内置 SQLite、Cloudflare Workers 和 SQLite-backed Durable Objects。支持 Docker Compose 与 Caddy 部署。应用没有第三方运行依赖；云端部署使用 Wrangler 工具。
+1. 点击“多人剧情”，确认已年满 18 岁并同意社区公约。
+2. 填写昵称、你扮演的角色、故事标题、开场旁白、背景和房间人数（2～4 人）。
+3. 也可以在“从现成剧情开始”选择一个开场，再修改设定。
+4. 点击“创建并进入房间”。
+5. 复制房间码并分享给朋友，等待对方加入。
+6. 在“接续剧情”输入角色台词或下一段故事，发送后共同推进剧情。
 
-## 本地运行
+**加入房间：**
 
-安装 Node.js 24（含 npm），克隆本仓库并进入目录：
+- 在“通过房间码加入”中输入 8 位房间码、昵称和角色，点击“加入房间”。
+- 或浏览“等待加入的房间”，选择角色后加入公开房间。
+- 没有固定伙伴时，可以点击“随机寻找队友”。
 
-~~~bash
-npm ci
-~~~
+房间大约每 5 秒同步消息，也可以手动更新对话。多人剧情由参与者共同创作，不会自动调用 AI 生成剧情，不产生模型费用。
 
-复制配置模板：
+### ④ 社区论坛：提问、分享和寻找队友
 
-~~~bash
-# macOS / Linux
-cp .env.example .env
-~~~
+1. 点击“社区论坛”，确认已年满 18 岁。
+2. 选择“分享讨论”“提出问题”或“寻找队友”。
+3. 填写化名和正文，点击“发布到社区”。
+4. 使用“全部 / 讨论 / 提问 / 组队”筛选帖子。
+5. 在帖子下填写昵称和回复，参与讨论。
+6. 对不当内容使用“举报”；自己发布的帖子可点击“删除”。
 
-~~~powershell
-# Windows PowerShell
-Copy-Item .env.example .env
-~~~
+帖子和回复公开可见。请尊重他人，避免骚扰、歧视，不要公开真实姓名、联系方式或地址。社区不消耗模型费用。
 
-在 .env 设置用户自带密钥模式：
+### 密钥与数据如何处理？
 
-~~~dotenv
-AI_BYOK=1
-AI_CHAT_URL=https://api.deepseek.com/chat/completions
-AI_MODEL=deepseek-flash
-AI_JSON_MODE=1
-AI_DISABLE_THINKING=1
-AI_TIMEOUT_MS=30000
-AI_API_KEY=
-INVITE_CODES=
-SESSION_SECRET=替换为至少32个字符的随机值
-~~~
+- API Key 只保留在当前页面内存，不保存到浏览器本地存储。
+- 刷新、关闭页面，或点击“断开并清除密钥”后，需要重新连接。
+- 每次 AI 请求通过 HTTPS 临时将密钥和内容传给友戏后端，再转发给固定的 DeepSeek 接口。
+- 原始密钥、AI 练习正文和模型回复不写入友戏数据库或应用日志；数据库仅保存用于配额管理的密钥 HMAC 标识。
+- 社区帖子、回复、举报、房间和剧情消息会持久保存。模型服务商的数据处理规则以其条款为准。
+- 友戏不会回退使用维护者的公共模型密钥。
 
-生成会话密钥：
+请只在信任的站点和设备输入密钥，不要把密钥发布到帖子、截图、聊天或代码仓库中。
 
-~~~bash
-node --input-type=module -e "import {randomBytes} from 'node:crypto'; console.log(randomBytes(32).toString('hex'));"
-~~~
+### 常见问题
 
-复制输出到 SESSION_SECRET，再启动：
+**没有 API Key，可以使用吗？**  
+可以。固定示例、社区论坛和多人剧情无需密钥，只有真实 AI 功能需要连接自己的模型账户。
 
-~~~bash
-npm run dev
-~~~
+**为什么刷新后要重新输入密钥？**  
+这是当前的隐私设计：密钥仅保留在页面内存，不做持久保存。
 
-打开 http://127.0.0.1:3000 。用户自带密钥模式忽略站点 AI_API_KEY，当前前端按此模式设计。固定示例、社区和剧情无需模型密钥。
+**为什么 AI 提示请求过于频繁？**  
+网站有防滥用配额，默认全站每天最多 100 次 AI 请求，同时存在每个密钥和来源地址的限制。已开始的调用即使失败，也可能计入配额或模型费用。
 
-## 测试与构建
+**网站打不开怎么办？**  
+尝试刷新或更换网络。不同地区对当前站点域名的访问情况可能不同，网站不保证所有网络都能访问。
 
-~~~bash
-npm test
-npm run build
-cd dist
-npm start
-~~~
+**这是正式商业产品吗？**  
+目前是持续完善的个人项目，适合小规模体验。12 项后端测试已通过；真实用户密钥的端到端体验仍需要进一步验证。更大规模开放前，需要完善审核、备份、封禁与申诉流程。
 
-当前 12 项后端测试覆盖密钥隔离、禁止使用站点密钥回退、模型返回校验、错误与超时、限流、配额持久保存、社区权限及多人剧情。测试使用模拟模型，不产生模型费用。尚未完成真实用户密钥的端到端调用验证。
+### 想自行部署？
 
-## Cloudflare 部署
-
-~~~bash
-npm install --save-dev wrangler
-npx wrangler login
-npx wrangler secret put SESSION_SECRET
-npx wrangler deploy --dry-run
-npx wrangler deploy
-~~~
-
-SESSION_SECRET 输入至少 32 个字符的随机值。检查 wrangler.jsonc 中的 Worker 名称、静态资源和 Durable Object 配置。首次部署可能需要在控制台初始化 workers.dev 子域名。终端将输出你自己的站点地址。
-
-用户自带密钥模式不需要公共 AI_API_KEY 和邀请码。已有公共密钥时删除：
-
-~~~bash
-npx wrangler secret delete AI_API_KEY
-~~~
-
-后续更新运行 npm test 后再次执行 npx wrangler deploy。云端使用独立数据库，不会自动上传本机数据库。不要删除 Durable Object 命名空间或随意修改对象名。
-
-详细说明见 [云端部署说明](./DEPLOY_CLOUDFLARE.md)。服务器和 Docker 方案见 [部署说明](./DEPLOY_FREE.md)。
-
-## 费用与限制
-
-模型费用由用户支付，托管资源仍属于部署者的 Cloudflare 账号。当前使用免费托管计划，受平台额度限制；全站默认每天最多 100 次 AI 请求，每个密钥也有配额。已开始的上游请求失败时，也可能计入应用配额或模型费用。
-
-房间轮询消耗动态请求和数据库读取。当前适合小规模体验；扩大使用前需要容量验证、数据备份与社区审核、封禁、申诉流程。
-
-- [Workers 定价](https://developers.cloudflare.com/workers/platform/pricing/)
-- [Durable Objects 定价](https://developers.cloudflare.com/durable-objects/platform/pricing/)
-
-## 目录
-
-~~~text
-public/          页面、样式、交互与固定内容
-server/          后端、模型、配额、社区和剧情
-cloudflare/      云端入口与数据库适配
-scripts/         构建、备份与验证工具
-test/            测试与模拟模型
-wrangler.jsonc   Cloudflare 部署配置
-Dockerfile       容器构建
-compose.yaml     Docker 服务配置
-Caddyfile        HTTPS 配置
-.env.example     配置模板
-~~~
-
-## 上传与贡献
-
-不要提交 .env、.dev.vars、API Key、真实邀请码、数据库、日志、备份或 .tools 本机工具目录。.gitignore 已排除这些文件，.env.example 保留为模板。
-
-提交前检查 git status 和 git diff --cached，确保不含私密数据。欢迎通过 Issues 反馈问题，或提交 Pull Request。提交前运行 npm test 和 npm run build。
+详见 [Cloudflare 部署说明（中文）](./DEPLOY_CLOUDFLARE.md) 与 [服务器部署说明（中文）](./DEPLOY_FREE.md)。不要提交真实密钥、数据库、日志或备份。欢迎通过 Issues 反馈问题或提交 Pull Request。
 
 ---
 
 ## English
 
-**Practice Chinese. Connect through conversation.**
+### What is YOUXI?
 
-YOUXI is a Chinese communication and social practice website for adults. Rewrite sentences with AI, practice everyday conversations, share questions in the community, and create collaborative stories with other players.
+YOUXI is a Chinese communication and social practice website for adults. It helps you explore three questions: How can I phrase something appropriately? How can I keep a conversation going in a specific situation? Where can I find real people to practice and create stories with?
 
-The current cloud version uses **Bring Your Own Key (BYOK)**: each user supplies a DeepSeek API key and pays for model usage through their own DeepSeek account.
+Start with the **AI Writing Assistant**, bring a selected expression into **AI Role Practice**, create a **Collaborative Story** with friends, or use the **Community Forum** to ask questions and find partners.
 
-### Features
+The site is intended for adult Chinese learners and people interested in practicing communication through conversation and collaborative stories.
 
-| Feature | Description |
-| --- | --- |
-| Sentence rewriting | Get suggested wording, tone explanations, reasons for changes, and alternatives based on your audience, purpose, setting, and context. |
-| Solo role-play | Practice campus, shopping, and rental conversations for up to eight turns, with optional hints and feedback. |
-| Fixed examples | Try clearly labeled, prewritten examples without an API key or model charges. |
-| Community forum | Publish discussions, questions, and team requests; reply, report content, and delete your own posts. |
-| Collaborative stories | Create rooms for two to four players, invite friends with a room code, join public rooms, or use random matching. |
+> AI features use your own DeepSeek API key, with model charges paid from your own DeepSeek account. Fixed examples, the community, and collaborative stories require no model key. The website interface is currently primarily in Chinese.
 
-Users must confirm that they are at least 18 before posting or participating in story rooms. The website interface and practice content are currently in Chinese; this README provides documentation in both Chinese and English.
+### First visit: try the examples
 
-### Online guide
+1. [Open YOUXI](https://youxi.youxi-lzh1125.workers.dev/) and start from **网站导航** (Website navigation).
+2. Select **AI写作助手** (AI Writing Assistant), then **试试固定示例** (Try a fixed example).
+3. Read the suggested wording, possible tone, and explanation. Try selecting an alternative expression.
+4. Select **带这句话去练习** (Bring this line into practice) and follow the prewritten conversation.
+5. Once familiar with the flow, connect your own DeepSeek account to work with your own sentences.
 
-[Open YOUXI](https://youxi.youxi-lzh1125.workers.dev)
+Fixed examples are labeled **固定示例 · 非 AI** (Fixed example · Not AI). They do not call a model or incur model charges.
 
-The site runs on Cloudflare independently of the developer's computer. Availability may vary by region and network.
-
-#### Connect your own AI account
+### Connect your DeepSeek account
 
 1. Sign in to the [DeepSeek Platform](https://platform.deepseek.com/) and check your balance.
 2. Create a dedicated key on the [API Keys page](https://platform.deepseek.com/api_keys).
 3. In YOUXI, select **连接自己的 AI** (Connect your own AI) in the top right corner.
-4. Enter your key and acknowledge the billing and key-handling notice.
-5. Start rewriting or practicing. DeepSeek validates your key on the first model request; connecting it alone does not verify it.
+4. Paste your key and acknowledge the billing and key-handling notice.
+5. Select the connect button, then start a rewrite or role-play request.
 
-Rewriting, conversation replies, hints, and AI feedback consume model usage charged to your own account. Check [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing) for current rates.
+Connecting a key does not verify it. DeepSeek checks the key and balance on the first model request. If you receive an invalid-key or insufficient-balance message, check your account on the provider's platform.
 
-Your key stays in the current page's memory. It is cleared when you refresh, close the page, or select **断开并清除密钥** (Disconnect and clear key). It is not saved to browser local storage. For each AI request, the key is temporarily sent over HTTPS to the YOUXI backend, which forwards the request to DeepSeek. Raw keys are not written to the database or application logs. The database stores only an HMAC identifier for quota tracking. Enter keys only on sites and devices you trust.
+Rewrites, AI replies, hints, and AI feedback consume model usage. Multi-turn practice resends the necessary conversation history. Charges depend on actual usage and [DeepSeek's current rates](https://api-docs.deepseek.com/quick_start/pricing).
 
-#### Rewrite and practice
+### ① AI Writing Assistant
 
-Choose **改一句** (Rewrite a sentence), enter your sentence, and select the audience, purpose, and setting. Add context if needed, then select **看看怎么说** (See how to say it). Read the suggestions or bring a selected line into a practice session.
+**Example task:** Ask a teacher about the progress of a recommendation letter.
 
-Choose **单人练习** (Solo practice), select a scenario, and respond according to your role and goal. Use hints when needed and select **结束并看反馈** (Finish and view feedback) when done. Feedback reflects the practice transcript, not real-world outcomes.
+1. Select **AI写作助手** in the sidebar.
+2. Enter your original sentence in **原句**, for example: **老师，你快点给我发推荐信。**
+3. Choose your audience, purpose, and setting. For this example, choose **老师** (Teacher), **请求** (Request), and **微信消息** (WeChat message).
+4. Add relevant background in **补充背景**, such as having discussed the letter last week and wanting to confirm progress and an estimated date.
+5. Select **看看怎么说** (See how to say it).
+6. Read the recommendation, possible interpretation, reasons for changes, and when an alternative might fit.
+7. Copy the recommendation or select an expression under **选一句带去练习** (Choose a line for practice).
+8. Select **带这句话去练习** to practice responding to the other person.
 
-Without a key, select **试试固定示例** (Try a fixed example) or **试玩固定对话** (Try a fixed conversation). These prewritten examples do not call a model.
+Use accurate context without identifying personal information. If your original sentence is appropriate, the assistant may retain it.
 
-#### Community and stories
+### ② AI Role Practice
 
-After confirming your age, use a pseudonym to publish posts, reply, or create a story room. Invite friends with a room code, join public rooms, or try random matching. Rooms synchronize through polling every five seconds.
+1. Select **AI角色练习** and choose a teacher, shopping-return, or landlord-repair scenario.
+2. Read your role, the AI's role, and **本场目标** (Session goal).
+3. Enter a reply and select **发送** (Send). A line selected in the writing assistant can be carried into practice.
+4. Select **给我一点提示** (Give me a hint) if you need help.
+5. Continue for up to eight turns.
+6. Select **结束并看反馈** (Finish and view feedback) to review progress and a suggestion.
+7. Select **再选一场** (Choose another scenario) to try again.
 
-Posts, replies, reports, rooms, and story messages are stored persistently. Do not publish real names, addresses, or contact details. AI practice text and model responses are not written to YOUXI's database or application logs. The model provider handles data according to its own terms.
+Feedback reflects only the practice transcript, not real-world outcomes. Messages, hints, and AI feedback may each incur model charges.
 
-### Technology
+### ③ Collaborative Stories
 
-Node.js 24, native HTML/CSS/JavaScript, Node's built-in SQLite, Cloudflare Workers, and SQLite-backed Durable Objects. Docker Compose and Caddy are also supported. The application has no third-party runtime dependencies; Cloudflare deployment uses Wrangler.
+**Create a room:**
 
-### Run locally
+1. Select **多人剧情** and confirm that you are at least 18 and agree to the community rules.
+2. Enter a nickname, role, story title, opening narration, setting, and room capacity of two to four players.
+3. Alternatively, select a preset under **从现成剧情开始** and customize it.
+4. Select **创建并进入房间** (Create and enter room).
+5. Copy the room code and share it with friends.
+6. Write dialogue or the next part of the story under **接续剧情**, then send it.
 
-Install Node.js 24 with npm. Clone this repository and enter its directory:
+**Join a room:**
 
-~~~bash
-git clone https://github.com/lllllh-alt/youxi.git
-cd youxi
-npm ci
-~~~
+- Under **通过房间码加入** (Join with a room code), enter the eight-character code, nickname, and role.
+- Or choose a public room from **等待加入的房间** (Rooms waiting for players).
+- Select **随机寻找队友** (Find a random partner) if you do not have a partner.
 
-Copy the configuration template:
+Rooms synchronize approximately every five seconds, with a manual refresh option. Players write the story together; this feature does not automatically call AI or incur model charges.
 
-~~~bash
-# macOS / Linux
-cp .env.example .env
-~~~
+### ④ Community Forum
 
-~~~powershell
-# Windows PowerShell
-Copy-Item .env.example .env
-~~~
+1. Select **社区论坛** and confirm your age.
+2. Choose a discussion, question, or partner request.
+3. Enter a pseudonym and post content, then select **发布到社区** (Publish).
+4. Filter posts using **全部 / 讨论 / 提问 / 组队** (All / Discussions / Questions / Teams).
+5. Enter a nickname and reply under a post.
+6. Use **举报** (Report) for inappropriate content or **删除** (Delete) on your own post.
 
-Enable BYOK in your .env file:
+Posts and replies are public. Respect others and do not publish real names, contact details, or addresses. Community features do not consume model usage.
 
-~~~dotenv
-AI_BYOK=1
-AI_CHAT_URL=https://api.deepseek.com/chat/completions
-AI_MODEL=deepseek-flash
-AI_JSON_MODE=1
-AI_DISABLE_THINKING=1
-AI_TIMEOUT_MS=30000
-AI_API_KEY=
-INVITE_CODES=
-SESSION_SECRET=replace_with_a_random_value_of_at_least_32_characters
-~~~
+### Keys and privacy
 
-Generate a session secret:
+- Your API key stays in the current page's memory, not browser local storage.
+- Refreshing, closing the page, or selecting **断开并清除密钥** (Disconnect and clear key) clears it.
+- Each AI request temporarily sends the key and content over HTTPS to the YOUXI backend, which forwards them to the fixed DeepSeek endpoint.
+- Raw keys, AI practice text, and model replies are not written to YOUXI's database or application logs. Only an HMAC key identifier is stored for quota tracking.
+- Community posts, replies, reports, rooms, and story messages are stored persistently. The model provider processes data under its own terms.
+- The backend does not fall back to a shared key owned by the maintainer.
 
-~~~bash
-node --input-type=module -e "import {randomBytes} from 'node:crypto'; console.log(randomBytes(32).toString('hex'));"
-~~~
+Enter keys only on sites and devices you trust. Never publish keys in posts, screenshots, chats, or repositories.
 
-Paste the generated value into SESSION_SECRET, then start the application:
+### FAQ
 
-~~~bash
-npm run dev
-~~~
+**Can I use YOUXI without an API key?**  
+Yes. Fixed examples, community features, and collaborative stories do not require one.
 
-Open http://127.0.0.1:3000. In BYOK mode, the server ignores the site's AI_API_KEY. The current frontend is designed for BYOK. Fixed examples, community features, and story rooms do not require a model key.
+**Why must I reconnect after refreshing?**  
+Keys are intentionally kept only in page memory rather than saved persistently.
 
-### Tests and production build
+**Why are requests rate-limited?**  
+The app applies abuse-prevention limits. The default site-wide quota is 100 AI requests per day, with additional per-key and source-address limits. Started requests may count toward quotas or model costs even if they fail.
 
-~~~bash
-npm test
-npm run build
-cd dist
-npm start
-~~~
+**What if the site does not load?**  
+Try refreshing or another network. Availability of the current domain varies by region and network.
 
-The current 12 backend tests cover user-key isolation, prevention of fallback to the owner's key, model response validation, errors and timeouts, rate limits, persistent quotas, community permissions, and story rooms. Tests use a mock model and incur no model charges. End-to-end validation with a real user key has not yet been completed.
+**Is this a production commercial service?**  
+It is an evolving personal project for small-scale trials. Twelve backend tests pass; end-to-end experience with real user keys still needs further validation. Broader use requires stronger moderation, backups, restrictions, and appeals procedures.
 
-### Deploy to Cloudflare
+### Self-hosting and contributions
 
-~~~bash
-npm install --save-dev wrangler
-npx wrangler login
-npx wrangler secret put SESSION_SECRET
-npx wrangler deploy --dry-run
-npx wrangler deploy
-~~~
-
-Enter a random SESSION_SECRET of at least 32 characters. Review the Worker name, static assets, and Durable Object settings in wrangler.jsonc. Your first deployment may require initializing a workers.dev subdomain in the dashboard. Wrangler prints your own site URL after deployment.
-
-BYOK does not require a shared AI_API_KEY or invitation codes. Remove any existing shared key:
-
-~~~bash
-npx wrangler secret delete AI_API_KEY
-~~~
-
-For updates, run npm test and then npx wrangler deploy. Cloud storage is separate from the local database; local SQLite files are not uploaded automatically. Do not delete the Durable Object namespace or casually change the object name.
-
-See [Cloudflare deployment notes (Chinese)](./DEPLOY_CLOUDFLARE.md) for details and [server/Docker deployment notes (Chinese)](./DEPLOY_FREE.md) for the original server-based setup.
-
-### Costs and limits
-
-Users pay their own model costs. Hosting resources remain associated with the deployer's Cloudflare account. The current deployment uses the free hosting plan and is subject to platform quotas. By default, the site allows up to 100 AI requests per day across all users, with additional per-key limits. Started upstream requests may count toward application quotas or model costs even if they fail.
-
-Room polling consumes dynamic requests and database reads. The current architecture is intended for small-scale trials. Broader use requires capacity testing, backups, and stronger moderation, account restrictions, and appeals procedures.
-
-- [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/)
-- [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/)
-
-### Project structure
-
-~~~text
-public/          Pages, styles, interaction, and fixed content
-server/          Backend, model calls, quotas, community, and stories
-cloudflare/      Cloud entry point and database adapter
-scripts/         Build, backup, and verification tools
-test/            Tests and mock model
-wrangler.jsonc   Cloudflare deployment configuration
-Dockerfile       Container build
-compose.yaml     Docker service configuration
-Caddyfile        HTTPS configuration
-.env.example     Configuration template
-~~~
-
-### Contributing
-
-Do not commit .env, .dev.vars, API keys, real invitation codes, databases, logs, backups, or the .tools directory. These are excluded by .gitignore; .env.example is retained as a template.
-
-Review git status and git diff --cached before committing. Report issues through GitHub Issues or submit a pull request. Run npm test and npm run build before submitting code changes.
+See the [Cloudflare deployment notes (Chinese)](./DEPLOY_CLOUDFLARE.md) and [server deployment notes (Chinese)](./DEPLOY_FREE.md). Do not commit real keys, databases, logs, or backups. Issues and pull requests are welcome.
