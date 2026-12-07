@@ -119,6 +119,7 @@ function chatView() {
 }
 
 function render({ focus, scroll = false } = {}) {
+  document.body.dataset.page = view;
   const previous = document.activeElement;
   const focusAction = previous?.dataset?.action;
   const matching = previous?.dataset?.key ?? previous?.dataset?.id ?? '';
