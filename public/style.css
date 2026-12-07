@@ -140,3 +140,10 @@ body{background:#fafafa;color:#25282b}
 textarea,input:not([type=radio]),select,.join-code-form input{background:#fff;border-color:#dce0e4;border-radius:8px;color:#31373d}.recommend,.hint,.practice-demo,.seed,.feedback,.ai-chip{background:#f2f5f7;color:#4b5c68}.message p,.story-message{background:#f5f6f7;color:#3c454d}.message.mine p{background:#eaf0f5;color:#405a70}.narration-message{background:#fbf8f1;border-color:#ede8db}.post-kind{background:#f1f4f6;color:#637787}.player-pill{background:#eff4ef;color:#68816b}.error{background:#fcf1f1;color:#965c5c}.site-footer{background:#fafafa;border-top:1px solid #e5e6e8}.footer-inner,.footer-brand,.footer-brand span{color:#81878d}
 @media(max-width:1000px) and (min-width:721px){.app-shell{grid-template-columns:210px minmax(0,1fr)}.workspace>.page{width:calc(100% - 40px)}}
 @media(max-width:720px){.app-shell{padding:0;display:flex;flex-direction:column}.sidebar{border-radius:0;background:#fff;border-right:0;border-bottom:1px solid #e5e6e8;padding:12px 14px}.workspace{border-radius:0!important}.workspace>.page{width:calc(100% - 30px);padding-block:28px 36px}.navigation-hero{padding-top:4px;padding-bottom:25px}.navigation-hero h1{font-size:35px}.navigation-guide{gap:13px}.navigation-card{padding:22px;min-height:190px}.topbar{min-height:55px}.navigation-tip{text-align:left}}
+
+/* Pure white surfaces across every page. */
+body,.topbar,.site-footer{background:#fff}
+.sidebar{background:#fff}
+.workspace,body[data-page=home] .workspace,body[data-page=rewrite] .workspace,body[data-page=practice] .workspace,body[data-page=stories] .workspace,body[data-page=community] .workspace{background:#fff}
+.panel,.navigation-card,.social-card,.room-code,.gradient-panel,.story-gradient,.room-gradient{background:#fff}
+@media(max-width:720px){.sidebar{background:#fff}}
