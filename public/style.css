@@ -103,3 +103,15 @@ textarea,input:not([type=radio]),select,.join-code-form input{background:#ffffff
 @media(min-width:1600px){.workspace>.page{max-width:1240px}.navigation-card{min-height:235px}}
 @media(max-width:1000px) and (min-width:721px){.app-shell{grid-template-columns:194px minmax(0,1fr)}.workspace>.page{width:calc(100% - 36px)}.navigation-card{padding:20px;gap:15px}.guide-picture{min-width:72px}.guide-copy h2{font-size:20px}.guide-picture>svg{width:52px}.picture-orbit{width:76px;height:84px}}
 @media(max-width:720px){.app-shell{padding:0}.sidebar{background:#dedfdd;border-radius:0;padding:12px 14px;border-bottom:0}.workspace{border-radius:22px 22px 0 0;min-height:calc(100vh - 180px)}.workspace>.page{width:calc(100% - 30px);padding-block:27px 32px}.navigation-hero h1{font-size:36px}.navigation-hero h1 br{display:block}.navigation-guide{gap:12px}.navigation-card{min-height:185px;padding:22px;gap:20px}.panel{padding:17px}.topbar{min-height:56px}.navigation-hero p{font-size:13px}}
+
+/* Translucent white sidebar with distinct feature pills. */
+.sidebar{background:rgba(255,255,255,.58);border-right:1px solid rgba(255,255,255,.72);backdrop-filter:blur(20px)}
+.side-nav a[href="#home"]{--nav-fill:#e9ece8;--nav-ink:#535e54}
+.side-nav a[href="#rewrite"]{--nav-fill:#f7ecc0;--nav-ink:#75673e}
+.side-nav a[href="#practice"]{--nav-fill:#dcecf4;--nav-ink:#496a7c}
+.side-nav a[href="#stories"]{--nav-fill:#e0eed6;--nav-ink:#576f48}
+.side-nav a[href="#community"]{--nav-fill:#f4dfe7;--nav-ink:#815967}
+.side-nav a[aria-current="page"]{background:var(--nav-fill);color:var(--nav-ink);border:1px solid rgba(255,255,255,.6)}
+.side-nav a[aria-current="page"] svg{color:var(--nav-ink)}
+.side-nav a:hover{background:color-mix(in srgb,var(--nav-fill) 65%,transparent);color:var(--nav-ink)}
+@media(max-width:720px){.sidebar{background:rgba(255,255,255,.58);border-bottom:1px solid rgba(255,255,255,.72);backdrop-filter:blur(20px)}}
