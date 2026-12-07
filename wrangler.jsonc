@@ -1,0 +1,20 @@
+{
+  "name": "youxi",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": {
+    "AI_BYOK": "1",
+    "AI_CHAT_URL": "https://api.deepseek.com/chat/completions",
+    "AI_MODEL": "deepseek-flash",
+    "AI_JSON_MODE": "1",
+    "AI_DISABLE_THINKING": "1",
+    "AI_TIMEOUT_MS": "30000",
+    "AI_GLOBAL_PER_DAY": "100"
+  },
+  "assets": {"directory": "./public", "binding": "ASSETS", "run_worker_first": true},
+  "durable_objects": {"bindings": [{"name": "YOUXI_STATE", "class_name": "YouxiState"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["YouxiState"]}],
+  "observability": {"enabled": false}
+}

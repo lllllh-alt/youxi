@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+const base=process.argv[2] || 'http://127.0.0.1:8787';
+async function request(path,body,cookie,method=body?'POST':'GET') {
+  const response=await fetch(base+path,{method,headers:{...(body?{'Content-Type':'application/json'}:{}),...(cookie?{Cookie:cookie}:{})},body:body?JSON.stringify(body):undefined});
+  return {status:response.status,data:await response.json(),cookie:response.headers.get('set-cookie')?.split(';')[0]};
+}
+const alice=(await request('/api/social/session')).cookie;
+const bob=(await request('/api/social/session')).cookie;
+assert.ok(alice && bob && alice!==bob);
+assert.equal((await request('/api/social/posts',{kind:'question',author:'验证者',body:'云端验证'},alice)).status,403);
+for (const cookie of [alice,bob]) assert.equal((await request('/api/social/attest',{accepted:true},cookie)).status,200);
+const post=await request('/api/social/posts',{kind:'question',author:'验证者',body:'云端验证帖子'},alice);
+assert.equal(post.status,201);
+assert.equal(post.data.post.own,true);
+const comment=await request('/api/social/posts/'+post.data.post.id+'/comments',{author:'同伴',body:'云端验证回复'},bob);
+assert.equal(comment.status,201);
+assert.equal(comment.data.post.comments.length,1);
+assert.equal((await request('/api/social/posts/'+post.data.post.id,undefined,bob,'DELETE')).status,404);
+assert.equal((await request('/api/social/posts/'+post.data.post.id,undefined,alice,'DELETE')).status,200);
+const created=await request('/api/social/rooms',{author:'验证者',title:'云端验证房间',setting:'咖啡馆',opening:'开始一段测试对话。',capacity:2,role:'客人'},alice);
+assert.equal(created.status,201);
+const code=created.data.room.code;
+assert.equal((await request('/api/social/rooms/'+code+'/join',{author:'同伴',role:'店员'},bob)).status,200);
+assert.equal((await request('/api/social/rooms/'+code+'/messages',{body:'这是一条持久存储验证消息。'},alice)).status,201);
+const room=await request('/api/social/rooms/'+code,undefined,bob);
+assert.equal(room.status,200);
+assert.equal(room.data.room.players.length,2);
+assert.equal(room.data.room.messages.at(-1).body,'这是一条持久存储验证消息。');
+assert.equal((await request('/api/social/match',{author:'验证者'},alice)).status,200);
+const matched=await request('/api/social/match',{author:'同伴'},bob);
+assert.equal(matched.status,200);
+assert.ok(matched.data.room.players.length>=1);
+writeFileSync('.tools/cloudflare-check-state.json',JSON.stringify({code,cookie:bob}));
+console.log('Cloudflare runtime: member, adult gate, posts, comments, ownership, rooms, messages and matching passed.');

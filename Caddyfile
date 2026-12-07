@@ -1,0 +1,12 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=86400"
+	reverse_proxy app:3000 {
+		# Replaces any client-supplied value. Keep app port private.
+		header_up X-Youxi-Client-IP {remote_host}
+	}
+}

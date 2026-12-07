@@ -1,0 +1,49 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      TRUST_CADDY: '1'
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      INVITE_CODES: ${INVITE_CODES:-}
+      AI_CHAT_URL: ${AI_CHAT_URL:-}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-18000}
+      AI_JSON_MODE: ${AI_JSON_MODE:-0}
+      INVITE_PER_IP_PER_MINUTE: ${INVITE_PER_IP_PER_MINUTE:-6}
+      INVITE_GLOBAL_PER_MINUTE: ${INVITE_GLOBAL_PER_MINUTE:-120}
+      AI_PER_IP_PER_MINUTE: ${AI_PER_IP_PER_MINUTE:-8}
+      AI_PER_INVITE_PER_MINUTE: ${AI_PER_INVITE_PER_MINUTE:-10}
+      AI_PER_INVITE_PER_DAY: ${AI_PER_INVITE_PER_DAY:-30}
+      AI_GLOBAL_PER_DAY: ${AI_GLOBAL_PER_DAY:-100}
+      AI_PER_INVITE_TOTAL: ${AI_PER_INVITE_TOTAL:-300}
+      AI_MAX_CONCURRENT: ${AI_MAX_CONCURRENT:-4}
+    volumes:
+      - app_data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  app_data:
+  caddy_data:
+  caddy_config:
